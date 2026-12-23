@@ -1,0 +1,20 @@
+name: rename
+"on": [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f CampusWalk-8.2_1_ecur.html ]; then
+            cp CampusWalk-8.2_1_ecur.html CampusWalk-8.2.html
+            cp CampusWalk-8.2_1_ecur.html index.html
+            rm CampusWalk-8.2_1_ecur.html
+            git config user.name github-actions
+            git config user.email github-actions@github.com
+            git add -A
+            git commit -m "Rename CampusWalk 8.2 and add index.html"
+            git push
+          fi
